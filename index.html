@@ -304,7 +304,8 @@
   .cost-body strong{font-weight:800;color:#8a3a0e;letter-spacing:-0.02em;}
 
   /* application history shortcut */
-  .applink{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 34px;
+  .applink-wrap{padding-bottom:28px;}
+  .applink{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0;
     background:#fff;color:var(--navy);text-decoration:none;border-radius:14px;padding:16px 18px;
     border:1px solid var(--line-2);
     box-shadow:0 8px 24px rgba(13,33,64,.08),inset 0 1px 0 rgba(255,255,255,.9);
@@ -373,7 +374,8 @@
     .cta{padding:15px 15px;border-radius:13px;}
     .cta-txt b{font-size:15px;}
     .cta-notes > span{font-size:12.2px;}
-    .applink{padding:15px 15px;border-radius:13px;margin-bottom:28px;}
+    .applink{padding:15px 15px;border-radius:13px;}
+    .applink-wrap{padding-bottom:24px;}
     .applink-txt b{font-size:15px;}
     .applink-desc{font-size:12.2px;}
     .rules{padding:13px;border-radius:16px;}
@@ -899,16 +901,18 @@
       </div>
     </section>
 
-    <a class="applink" href="https://www.smcstudio.co.kr/application/" target="_blank" rel="noopener noreferrer">
-      <span class="applink-txt">
-        <b>AS 신청 내역 확인</b>
-        <span class="applink-desc">신청한 AS 내역을 확인 하실 수 있습니다.</span>
-        <span class="applink-url">https://www.smcstudio.co.kr/application/</span>
-      </span>
-      <span class="applink-go" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>
-      </span>
-    </a>
+    <div class="applink-wrap">
+      <a class="applink" href="https://www.smcstudio.co.kr/application/" target="_blank" rel="noopener noreferrer">
+        <span class="applink-txt">
+          <b>AS 신청 내역 확인</b>
+          <span class="applink-desc">신청한 AS 내역을 확인 하실 수 있습니다.</span>
+          <span class="applink-url">https://www.smcstudio.co.kr/application/</span>
+        </span>
+        <span class="applink-go" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+    </div>
   </div>
 </main>
 
