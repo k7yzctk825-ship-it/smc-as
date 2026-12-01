@@ -228,6 +228,8 @@
     color:#fff;font:inherit;text-align:left;}
   .rules-summary:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px;border-radius:10px;}
   .rules-title{flex:1;font-size:18px;font-weight:800;letter-spacing:-0.02em;color:#fff;}
+  .rules-title.rules-title--upd{font-size:18px;font-weight:800;letter-spacing:-0.01em;}
+  @media (max-width:560px){.rules-title.rules-title--upd{font-size:14.5px;letter-spacing:0;line-height:1.35;}}
   .rules-title small{display:block;font-size:11px;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.5);margin-top:3px;}
   .rules-chev{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
     border:1px solid rgba(201,164,84,.55);color:var(--gold-2);transition:transform .28s cubic-bezier(.4,0,.2,1),background .2s;}
@@ -414,7 +416,7 @@
         <span class="rules-line"></span>
       </span>
       <span class="rules-btn">
-        <span class="rules-title">태영디자인 AS규정<small>AS 접수 전 반드시 확인해 주세요</small></span>
+        <span class="rules-title rules-title--upd">26.08 최신화 태영디자인 AS 규정<small>AS 접수 전 반드시 확인해 주세요</small></span>
         <span class="rules-chev" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
         </span>
