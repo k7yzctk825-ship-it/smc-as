@@ -658,6 +658,43 @@
     letter-spacing:-0.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
     box-shadow:0 2px 7px rgba(13,33,64,.22);transition:background .15s ease,transform .15s ease;}
   .acc-search-reset:hover{background:var(--navy-2);transform:translateY(-1px);}
+  /* ==== 검색 결과 상단 바로가기 카드 (AS 접수·신청 내역·AS규정·안내사항) ==== */
+  .acc-quick{display:flex;flex-direction:column;gap:5px;margin:0 0 7px;}
+  .acc-quick[hidden]{display:none !important;}
+  .qk{display:flex;align-items:center;gap:9px;width:100%;margin:0;padding:8px 10px;border-radius:11px;
+    border:1px solid #d7e2f1;background:#f4f8fe;color:var(--ink);font:inherit;text-align:left;text-decoration:none;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:border-color .16s ease,background .16s ease,transform .16s ease,box-shadow .16s ease;}
+  .qk:hover,.qk:focus-visible{border-color:#a9c0dd;background:#eaf2fd;transform:translateY(-1px);outline:none;
+    box-shadow:0 6px 16px rgba(17,38,68,.09);}
+  .qk-ic{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;
+    background:#fff;border:1px solid #d7e2f1;color:var(--navy-3);}
+  .qk-ic svg{width:14px;height:14px;}
+  .qk-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+  .qk-txt b{font-size:14px;font-weight:800;letter-spacing:-0.025em;color:var(--navy);line-height:1.28;}
+  .qk-desc{font-size:11.5px;font-weight:600;color:#5d6c84;letter-spacing:-0.015em;line-height:1.38;}
+  .qk-arrow{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;
+    background:#fff;border:1px solid #d7e2f1;color:var(--navy-3);}
+  .qk-arrow svg{width:12px;height:12px;}
+  /* 가장 관련 있는 1장은 진한 네이비 + 골드로 강조 */
+  .qk--primary{border-color:rgba(201,164,84,.72);
+    background:radial-gradient(120% 170% at 100% 0%,rgba(201,164,84,.30),rgba(201,164,84,0) 60%),
+               linear-gradient(150deg,#1b3f70 0%,var(--navy-2) 58%,var(--navy) 100%);
+    box-shadow:0 8px 20px rgba(13,33,64,.22);}
+  .qk--primary:hover,.qk--primary:focus-visible{border-color:var(--gold-2);
+    background:radial-gradient(120% 170% at 100% 0%,rgba(201,164,84,.38),rgba(201,164,84,0) 60%),
+               linear-gradient(150deg,#26507f 0%,#1b3f70 58%,#123056 100%);
+    box-shadow:0 12px 26px rgba(13,33,64,.30);}
+  .qk--primary .qk-ic{background:linear-gradient(180deg,var(--gold-2),var(--gold));border-color:transparent;color:#1b2230;}
+  .qk--primary .qk-txt b{color:#fff;font-size:14.5px;}
+  .qk--primary .qk-desc{color:rgba(255,255,255,.84);}
+  .qk--primary .qk-arrow{background:#fff;border-color:transparent;color:var(--navy);}
+  /* 카드로 이동했을 때 대상 위치를 잠깐 강조 */
+  .qk-flash{animation:qkFlash 1.9s ease both;}
+  @keyframes qkFlash{
+    0%,55%{box-shadow:0 0 0 3px rgba(201,164,84,.9),0 16px 34px rgba(17,38,68,.18);}
+    100%{box-shadow:0 0 0 3px rgba(201,164,84,0);}
+  }
   .acc-list[hidden],.acc-list > .acc[hidden]{display:none !important;}
   /* 검색 중: 결과 순서(order)로 재배열 → 구분선은 마지막 항목에서만 제거 */
   .acc-list.is-search > .acc{border-bottom:1px solid #eef2f7 !important;}
@@ -671,6 +708,13 @@
     .acc-search-clear{width:22px;height:22px;right:6px;}
     .acc-search-status{font-size:11.5px;margin-top:5px;}
     .acc-search-reset{font-size:11px;padding:4px 9px;}
+    .acc-quick{gap:4px;margin-bottom:6px;}
+    .qk{padding:7px 9px;gap:8px;border-radius:10px;}
+    .qk-ic{width:24px;height:24px;border-radius:7px;}
+    .qk-txt b{font-size:13.4px;}
+    .qk--primary .qk-txt b{font-size:13.8px;}
+    .qk-desc{font-size:11px;}
+    .qk-arrow{width:22px;height:22px;}
   }
 </style>
 </head>
@@ -794,11 +838,13 @@
     <div class="acc-search" id="accSearch" role="search" aria-label="증상 검색">
       <div class="acc-search-field">
         <span class="acc-search-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
-        <input type="search" id="accSearchInput" class="acc-search-input" placeholder="증상이나 키워드를 입력하세요 (예: 도어락, 에어컨 에러, 누수, 인터넷)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="증상이나 키워드 검색" aria-controls="accList" />
+        <input type="search" id="accSearchInput" class="acc-search-input" placeholder="증상이나 키워드를 입력하세요 (예: 도어락, 에어컨 에러, 누수, 인터넷)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="증상이나 키워드 검색" aria-controls="accQuick accList" />
         <button type="button" class="acc-search-clear" id="accSearchClear" aria-label="검색어 지우기" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <p class="acc-search-status" id="accSearchStatus" role="status" aria-live="polite" hidden></p>
     </div>
+
+    <div class="acc-quick" id="accQuick" aria-label="바로가기 검색 결과" hidden></div>
 
     <div class="acc-list" id="accList">
       <details class="acc" data-acc>
@@ -1515,6 +1561,141 @@
 
   var IDX = items.map(makeRec);
 
+  /* ============================================================
+     상단·안내 바로가기 카드 (체크리스트 01~14 밖 항목)
+     — 검색어에 걸리면 리스트 위에 카드로 먼저 보여준다.
+     ============================================================ */
+  var quickEl = document.getElementById('accQuick');
+  var QUICK_MIN = 55;
+  var ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>';
+  var ICONS = {
+    'as': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4.2L19 9.2a2.9 2.9 0 0 0-4.2-4.2L4 15.8z"/><path d="M13.6 6.4l4 4"/></svg>',
+    'history': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M4.2 6h.01M4.2 12h.01M4.2 18h.01"/></svg>',
+    'rules': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4.4-3 8.2-7 9-4-.8-7-4.6-7-9V7z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg>',
+    'notice': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.2v.1"/></svg>'
+  };
+
+  var QUICKS = [
+    {
+      id: 'as', kind: 'link', title: 'AS 접수 바로가기',
+      desc: '사진 및 영상 첨부는 필수입니다. AS 내용 자세하게 부탁드립니다.',
+      url: 'https://www.smcstudio.co.kr/as/construct',
+      body: 'as 접수 바로가기 신청서 접수처 사진 영상 첨부 필수 as 내용 자세히 작성 공사 as 하자 접수 온라인 접수 smcstudio construct',
+      kw: ['as', 'as접수', 'as접수방법', 'as접수하기', 'as접수처', 'as신청', 'as신청방법', 'as사이트', 'as페이지',
+           '접수', '접수방법', '접수하는법', '접수하는방법', '접수처', '접수하기', '접수하러', '접수하려면', '접수창구',
+           '접수어디', '접수는어디', '신청', '신청방법', '신청서', '신청하기', '신청링크', '어떻게접수', '어떻게신청',
+           '어디서접수', '어디서신청', '바로가기', 'as바로가기', '접수바로가기', '사진첨부', '영상첨부', '사진', '동영상',
+           '첨부', '공사as', '하자', '하자접수', 'as내용', '온라인접수', '인터넷접수', '홈페이지접수', 'construct', 'smcstudio', '링크']
+    },
+    {
+      id: 'history', kind: 'link', title: 'AS 신청 내역 확인',
+      desc: '신청한 AS 내역을 확인하실 수 있습니다.',
+      url: 'https://www.smcstudio.co.kr/application/',
+      body: 'as 신청 내역 확인 접수 내역 진행 상황 처리 상태 조회 smcstudio application',
+      kw: ['신청내역', '신청내역확인', '접수내역', '접수내역확인', 'as신청내역', 'as접수내역', '내역', '내역확인',
+           '내신청', '내신청내역', '내가신청한', '내가접수한', '진행상황', '진행상태', '진행확인', '진행중', '처리상황',
+           '처리현황', '처리상태', '조회', 'as조회', '신청조회', '접수조회', 'as확인', '신청확인', '접수확인',
+           '확인어디', '어디서확인', '어디서봐', '내역조회', 'as진행', 'application']
+    },
+    {
+      id: 'rules', kind: 'open', title: '태영디자인 AS규정',
+      desc: 'AS 접수 전 반드시 확인해 주세요 · 무상·유상·보증기간 필독 규정',
+      body: '태영디자인 as 규정 필독 규정 최종 수정본 4페이지 pdf 다운로드 무상 유상 보증 기간 약관 규칙 확인',
+      kw: ['규정', 'as규정', '규정확인', '규정보기', '규정집', '규칙', 'as규칙', '필독', '필독규정', '약관', 'as약관',
+           '무상', '유상', '무상수리', '유상수리', '무상as', '유상as', '보증', '보증기간', 'as보증', 'as보증기간', '보증서',
+           'pdf', '규정pdf', '규정다운로드', '태영디자인규정', '조항', '면책', '책임범위']
+    },
+    {
+      id: 'notice', kind: 'jump', title: '안내사항',
+      desc: '문자 상담만 가능 · 전화 상담 불가 · 상담시간 평일 12:00~18:00',
+      body: '안내사항 as 문의는 빠짐없이 정확한 처리를 위해 모두 문자로만 상담 진행 전화 상담 불가 상담시간 평일 오후 12시 오후 6시 연락처 문자 상담',
+      kw: ['안내', '안내사항', '공지', '공지사항', '전화', '전화상담', '전화상담되나요', '전화번호', '전화연결', '전화안되',
+           '통화', '통화가능', '유선', '연락', '연락처', '상담', '상담시간', '상담가능', '상담시간언제', '문자', '문자상담',
+           '문자로', '카톡', '카카오톡', '문의', '문의방법', '문의처', '몇시', '업무시간', '운영시간', '평일', '주말']
+    }
+  ];
+
+  function makeQuickRec(o){
+    var kwNorm = [], k, nk;
+    for(k = 0; k < o.kw.length; k++){
+      nk = norm(o.kw[k]);
+      if(nk && kwNorm.indexOf(nk) < 0) kwNorm.push(nk);
+    }
+    return {
+      id: o.id, kind: o.kind, title: o.title, desc: o.desc, url: o.url || '',
+      kwNorm: kwNorm, titleNorm: norm(o.title),
+      hay: norm(o.title + ' ' + o.desc + ' ' + o.body + ' ' + o.kw.join(' ')),
+      hayCho: cho(o.title + ' ' + o.kw.join(' '))
+    };
+  }
+
+  var QIDX = QUICKS.map(makeQuickRec);
+
+  function barH(){
+    var tb = document.querySelector('.topbar');
+    return tb ? tb.offsetHeight : 0;
+  }
+
+  function goTo(el, pad){
+    if(!el) return;
+    var r = el.getBoundingClientRect();
+    var top = Math.max(0, window.scrollY + r.top - barH() - (pad || 10));
+    window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+
+  function flash(el){
+    if(!el || !el.classList) return;
+    el.classList.add('qk-flash');
+    window.setTimeout(function(){ el.classList.remove('qk-flash'); }, 1900);
+  }
+
+  function renderQuick(list){
+    if(!quickEl) return;
+    if(!list || !list.length){
+      quickEl.innerHTML = '';
+      quickEl.hidden = true;
+      return;
+    }
+    var html = '', i, r, cls, inner;
+    for(i = 0; i < list.length; i++){
+      r = list[i].rec;
+      cls = 'qk' + (i === 0 ? ' qk--primary' : '');
+      inner = '<span class="qk-ic" aria-hidden="true">' + (ICONS[r.id] || '') + '</span>' +
+              '<span class="qk-txt"><b>' + esc(r.title) + '</b>' +
+              '<span class="qk-desc">' + esc(r.desc) + '</span></span>' +
+              '<span class="qk-arrow" aria-hidden="true">' + ICON_ARROW + '</span>';
+      if(r.kind === 'link'){
+        html += '<a class="' + cls + '" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer" data-qk="' + esc(r.id) + '">' + inner + '</a>';
+      } else {
+        html += '<button type="button" class="' + cls + '" data-qk="' + esc(r.id) + '">' + inner + '</button>';
+      }
+    }
+    quickEl.innerHTML = html;
+    quickEl.hidden = false;
+  }
+
+  if(quickEl){
+    quickEl.addEventListener('click', function(e){
+      var t = e.target;
+      while(t && t !== quickEl && !(t.getAttribute && t.getAttribute('data-qk'))) t = t.parentNode;
+      if(!t || t === quickEl) return;
+      var id = t.getAttribute('data-qk');
+      if(id === 'rules'){
+        e.preventDefault();
+        var rules = document.querySelector('details.rules[data-acc]');
+        if(!rules) return;
+        if(!rules.open) rules.open = true;
+        flash(rules);
+        window.setTimeout(function(){ goTo(rules.querySelector('summary') || rules, 8); }, 70);
+      } else if(id === 'notice'){
+        e.preventDefault();
+        var nt = document.querySelector('.notice');
+        goTo(nt, 12);
+        flash(nt);
+      }
+    });
+  }
+
   /* 점수
      (A) 제목·키워드에 검색어가 통째로 들어오는 짧은 입력  (B) 긴 문장 속에 키워드가 흩어져 있는 입력
      (B)는 문장에서 키워드가 차지한 글자 비율(커버리지)과 가장 긴 키워드·걸린 개수로 매긴다. */
@@ -1626,6 +1807,7 @@
     input.value = '';
     syncClear();
     setStatus('');
+    if(quickEl){ quickEl.innerHTML = ''; quickEl.hidden = true; }
   }
 
   function reveal(el){
@@ -1646,12 +1828,18 @@
     syncClear();
     if(!norm(raw)){ showAll(); return; }
 
-    var hits = [], i, s;
+    var hits = [], quick = [], i, s;
     for(i = 0; i < IDX.length; i++){
       s = score(IDX[i], raw);
       if(s > 0) hits.push({ rec: IDX[i], s: s, i: i });
     }
+    for(i = 0; i < QIDX.length; i++){
+      s = score(QIDX[i], raw);
+      if(s >= QUICK_MIN) quick.push({ rec: QIDX[i], s: s, i: i });
+    }
     hits.sort(function(a, b){ return (b.s - a.s) || (a.i - b.i); });
+    quick.sort(function(a, b){ return (b.s - a.s) || (a.i - b.i); });
+    renderQuick(quick);
 
     var rankOf = {};
     for(i = 0; i < hits.length; i++) rankOf[hits[i].rec.num] = i;
@@ -1686,12 +1874,17 @@
     if(opened){
       autoOpenEl = opened.el;
       if(!opened.el.open) opened.el.open = true;
-      reveal(opened.el);
+      /* 바로가기 카드가 함께 뜨면 화면을 내리지 않는다 (카드가 검색창 바로 아래에 보이도록) */
+      if(!quick.length) reveal(opened.el);
     }
 
-    if(hits.length === 0){
-      setStatus(ICON_WARN + '<span>' + EMPTY_MSG + '</span><button type="button" class="acc-search-reset">전체 보기</button>');
+    var RESET_BTN = '<button type="button" class="acc-search-reset">전체 보기</button>';
+    if(hits.length === 0 && quick.length === 0){
+      setStatus(ICON_WARN + '<span>' + EMPTY_MSG + '</span>' + RESET_BTN);
       statusEl.classList.add('is-empty');
+    } else if(hits.length === 0){
+      statusEl.classList.remove('is-empty');
+      setStatus(ICON_FIND + '<span>바로가기 <b class="hit">' + quick.length + '</b>개를 찾았습니다</span>' + RESET_BTN);
     } else {
       statusEl.classList.remove('is-empty');
       var msg;
@@ -1701,7 +1894,8 @@
       } else {
         msg = '<b class="hit">' + hits.length + '</b>개 항목이 일치합니다';
       }
-      setStatus(ICON_FIND + '<span>' + msg + '</span>');
+      if(quick.length) msg = '바로가기 <b class="hit">' + quick.length + '</b>개 · ' + msg;
+      setStatus(ICON_FIND + '<span>' + msg + '</span>' + (quick.length ? RESET_BTN : ''));
     }
   }
 
