@@ -617,6 +617,61 @@
   .intro-card .strong{font-size:14.5px !important;line-height:1.38 !important;}
   .intro-card .soft{margin-top:7px !important;padding:8px 11px !important;font-size:14.8px !important;line-height:1.35 !important;}
   .sec-head{margin:12px 0 5px !important;}
+
+  /* === SMART SEARCH (증상·키워드 검색) === */
+  .acc-search{position:relative;margin:0 0 6px;padding:8px 9px;border-radius:12px;
+    background:linear-gradient(150deg,#ffffff 0%,#f6f9fd 100%);
+    border:1px solid #dbe4f0;
+    box-shadow:0 4px 14px rgba(13,33,64,.08),inset 0 1px 0 #fff;}
+  .acc-search::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;
+    background:linear-gradient(180deg,var(--gold-2),var(--gold));}
+  .acc-search-field{position:relative;display:flex;align-items:center;min-width:0;}
+  .acc-search-ic{position:absolute;left:11px;display:flex;align-items:center;justify-content:center;
+    color:var(--navy-3);pointer-events:none;}
+  .acc-search-ic svg{width:16px;height:16px;}
+  .acc-search-input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:38px;margin:0;
+    padding:0 36px;border:1px solid #cfdbea;border-radius:9px;background:#fff;
+    font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;color:var(--ink);letter-spacing:-0.02em;
+    outline:none;-webkit-tap-highlight-color:transparent;
+    transition:border-color .16s ease,box-shadow .16s ease,background .16s ease;}
+  .acc-search-input::placeholder{font-size:13px;font-weight:500;color:#93a2b6;letter-spacing:-0.02em;opacity:1;}
+  .acc-search-input:focus{border-color:var(--navy-3);box-shadow:0 0 0 3px rgba(32,74,125,.13);}
+  .acc-search-input::-webkit-search-cancel-button,
+  .acc-search-input::-webkit-search-decoration{-webkit-appearance:none;display:none;}
+  .acc-search-clear{position:absolute;right:7px;top:50%;transform:translateY(-50%);
+    display:flex;align-items:center;justify-content:center;width:23px;height:23px;padding:0;border:0;border-radius:50%;
+    background:#e9eef6;color:#54677f;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:background .15s ease,color .15s ease;}
+  .acc-search-clear svg{width:11px;height:11px;}
+  .acc-search-clear:hover{background:#dae2ee;color:var(--navy);}
+  .acc-search-clear[hidden]{display:none;}
+  .acc-search-status{display:flex;align-items:center;gap:6px;margin:6px 1px 0;padding:0 2px;
+    font-size:12px;font-weight:700;line-height:1.45;color:#4a5c76;letter-spacing:-0.01em;}
+  .acc-search-status[hidden]{display:none;}
+  .acc-search-status > svg{width:13px;height:13px;flex:0 0 auto;}
+  .acc-search-status > span{flex:1;min-width:0;}
+  .acc-search-status b{color:var(--navy);font-weight:800;}
+  .acc-search-status .hit{font-weight:900;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+  .acc-search-status.is-empty{color:#8a5b2a;}
+  .acc-search-reset{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border:0;
+    border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-size:11.5px;font-weight:800;
+    letter-spacing:-0.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    box-shadow:0 2px 7px rgba(13,33,64,.22);transition:background .15s ease,transform .15s ease;}
+  .acc-search-reset:hover{background:var(--navy-2);transform:translateY(-1px);}
+  .acc-list[hidden],.acc-list > .acc[hidden]{display:none !important;}
+  /* 검색 중: 결과 순서(order)로 재배열 → 구분선은 마지막 항목에서만 제거 */
+  .acc-list.is-search > .acc{border-bottom:1px solid #eef2f7 !important;}
+  .acc-list.is-search > .acc.acc-last{border-bottom:0 !important;}
+  @media (max-width:520px){
+    .acc-search{padding:7px 8px;margin-bottom:5px;}
+    .acc-search-input{height:37px;padding:0 34px;font-size:16px;}
+    .acc-search-input::placeholder{font-size:12.5px;}
+    .acc-search-ic{left:10px;}
+    .acc-search-ic svg{width:15px;height:15px;}
+    .acc-search-clear{width:22px;height:22px;right:6px;}
+    .acc-search-status{font-size:11.5px;margin-top:5px;}
+    .acc-search-reset{font-size:11px;padding:4px 9px;}
+  }
 </style>
 </head>
 <body>
@@ -736,7 +791,16 @@
       <span class="rule"></span>
     </div>
 
-    <div class="acc-list">
+    <div class="acc-search" id="accSearch" role="search" aria-label="증상 검색">
+      <div class="acc-search-field">
+        <span class="acc-search-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+        <input type="search" id="accSearchInput" class="acc-search-input" placeholder="증상이나 키워드를 입력하세요 (예: 도어락, 에어컨 에러, 누수, 인터넷)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="증상이나 키워드 검색" aria-controls="accList" />
+        <button type="button" class="acc-search-clear" id="accSearchClear" aria-label="검색어 지우기" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <p class="acc-search-status" id="accSearchStatus" role="status" aria-live="polite" hidden></p>
+    </div>
+
+    <div class="acc-list" id="accList">
       <details class="acc" data-acc>
         <summary class="acc-head">
           <span class="acc-num">01</span>
@@ -1359,5 +1423,280 @@
   });
 })();
 </script>
+<script>
+/* === 증상·키워드 스마트 검색 (01~14 자동 매칭 · 자동 펼침) === */
+(function(){
+  var list = document.getElementById('accList');
+  if(!list) return;
+  var items = Array.prototype.slice.call(list.querySelectorAll('details.acc[data-acc]'));
+  var input = document.getElementById('accSearchInput');
+  var clearBtn = document.getElementById('accSearchClear');
+  var statusEl = document.getElementById('accSearchStatus');
+  if(!items.length || !input || !clearBtn || !statusEl) return;
+
+  var PH_FULL = '증상이나 키워드를 입력하세요 (예: 도어락, 에어컨 에러, 누수, 인터넷)';
+  var PH_NARROW = '증상·키워드 입력 (도어락, 누수)';
+  var EMPTY_MSG = '일치하는 증상이 없습니다. 아래 전체 목록이나 AS 접수를 확인해 주세요.';
+  var ICON_WARN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.2v.1"/></svg>';
+  var ICON_FIND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+
+  /* 항목별 연관 증상·동의어·구어체 키워드 (전문용어 + 일상 표현 + 오타성 표현) */
+  var KEYWORDS = {
+    '01': ['시스템도어','시스템','도어','문','문짝','문고리','손잡이','여닫이','여닫','안닫힘','안닫혀','닫힘','닫혀','뻑뻑','끼익','끼걱','삐걱','틈','틈새','벌어','벌어짐','경첩','힌지','도어체크','레일','롤러','바퀴','샤시','유리문','보수','조정','처짐','내려앉','흔들','덜컹','잠금','잠기'],
+    '02': ['도어락','도어록','디지털도어락','비번','비밀번호','번호','마스터','마스터비밀번호','열쇠','키','키패드','문안열','안열','안열려','못열','열리지않','잠김','이중잠금','건전지','밧데리','배터리','방전','약다됨','약해','등록','초기화','스마트키','카드키','태그','삐삐','삑','경보음','경보','음량','해제','유니코','330n','st100','st200','싱크','sm500','솔리티','solity'],
+    '03': ['에어컨','에어콘','에어컨에러','냉방','냉장','냉동','난방','더워','더움','추워','찬바람','따뜻한바람','따뜻','바람','바람안나','리모컨','리모콘','물떨어','물떨어짐','물새','물샘','결로','에러','e1','e151','고장','코드','시원하지','안시원','시원함','삼성','캐리어','lg','엘지','실외기','실내기','곰팡이','냄새','소음','진동','제조사','서비스센터','온풍','히터','동파','겨울','전원','안켜짐','꺼짐','필터','청소'],
+    '04': ['소방','소방수신기','수신기','비상벨','벨','사이렌','경보','경보기','알람','삐소리','삐','울려','울림','울릴','울리','오작동','불','화재','감지기','연기','빨간불','시끄러','경종','주경종','지구경종','스프링클러','유도등','비상구','점검','불량','램프','표시등','소방점검','수동','화재수신기'],
+    '05': ['인터넷','와이파이','wifi','wi-fi','와파','무선','공유기','랜선','랜','선','케이블','연결안','안돼','끊겨','끊김','느려','느림','먹통','접속','네트워크','ip','아이피','재부팅','모뎀','kt','skt','유플러스','통신','속도','안터짐','인터넷안됨'],
+    '06': ['전기','전등','조명','형광등','전구','led','엘이디','깜빡','나감','나가','안켜져','불꺼짐','꺼짐','콘센트','두꺼비집','차단기','정전','스위치','합선','누전','소등','터치스위치','다운라이트','센서등','전원','플러그','배선','단선','교체','비용'],
+    '07': ['마루','강마루','마루교체','바닥','바닥교체','나무','나무바닥','긁힘','긁혀','흠집','스크래치','파임','패임','찍힘','찍혀','들뜸','들떠','틈','장판','까짐','눌림','이음새','벌어짐','보수','교체','원목','데코타일','서지수','반장'],
+    '08': ['난방','난방조절기','조절기','온도','온도조절','온도조절기','바닥난방','바닥따뜻','바닥차가','보일러','스마트플러그','플러그','전원','따뜻','안따뜻','따뜻하지','추워','추움','차가','차가움','작동안','꺼짐','리셋','온수','히팅','전원버튼'],
+    '09': ['cctv','씨씨티비','시시티비','카메라','감시카메라','화면','녹화','녹화안','안보여','안나와','안나옴','앱','핸드폰','모니터','검은화면','영상','실시간','힉커넥트','hik','hikconnect','성진보안','계정','시리얼','인증번호','연결','저장','재생'],
+    '10': ['마감재','벽','벽지','흡음재','패브릭','아트보드','파손','망가짐','찢어짐','찢어','훼손','교체','비용','견적','오염','들뜸','방음재','시공','보드','단열재','텍스','마감'],
+    '11': ['누수','물새','물샘','비새','비샘','천장','물얼룩','얼룩','젖음','젖어','곰팡이','물방울','뚝뚝','떨어짐','복구','비용','견적','도배','위층','배관','스며','번짐','물자국','천장누수'],
+    '12': ['페인트','도장','벽칠','칠','까짐','까져','벗겨','벗겨짐','오염','낙서','자국','리터치','벽','얼룩','더러움','검은자국','보수','비용','도색','스프레이'],
+    '13': ['소음','민원','시끄러','방음','옆방','옆','소리','울림','진동','드럼','음악소리','층간','발소리','악기','고성','항의','신고','쿵쿵','덜컹','웅웅'],
+    '14': ['사업자','사업자등록','사업자등록증','등록증','사업자번호','세금','세금계산서','영수증','현금영수증','계약','계약서','서류','명의','대표자','주소변경','폐업','부가세','증빙','면세','과세']
+  };
+
+  var CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+
+  function norm(s){
+    return String(s == null ? '' : s).toLowerCase()
+      .replace(/[\s\u00a0]+/g, '')
+      .replace(/[.,\u00b7\u3002\u3001"'\u201c\u201d\u2018\u2019()\[\]{}<>~!?%+\/\\:;|_=*@#&^`$\-]/g, '');
+  }
+
+  function cho(s){
+    var t = String(s == null ? '' : s), out = '';
+    for(var i = 0; i < t.length; i++){
+      var c = t.charCodeAt(i);
+      if(c >= 0xAC00 && c <= 0xD7A3){ out += CHO[Math.floor((c - 0xAC00) / 588)]; }
+      else if(c >= 0x3131 && c <= 0x314E){ out += t.charAt(i); }
+    }
+    return out;
+  }
+
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[c];
+    });
+  }
+
+  function makeRec(el, i){
+    var numEl = el.querySelector('.acc-num');
+    var titleEl = el.querySelector('.acc-title');
+    var num = numEl ? numEl.textContent.replace(/\s+/g, '') : '';
+    var title = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : '';
+    var panel = el.querySelector('.acc-panel');
+    var body = '';
+    if(panel){
+      body = panel.textContent || '';
+      var nodes = panel.querySelectorAll('img,a,button');
+      for(var n = 0; n < nodes.length; n++){
+        body += ' ' + (nodes[n].getAttribute('alt') || '') + ' ' + (nodes[n].getAttribute('aria-label') || '') + ' ' + (nodes[n].getAttribute('title') || '');
+      }
+    }
+    var kw = KEYWORDS[num] || [];
+    var kwNorm = [];
+    for(var k = 0; k < kw.length; k++){
+      var nk = norm(kw[k]);
+      if(nk && kwNorm.indexOf(nk) < 0) kwNorm.push(nk);
+    }
+    return {
+      el: el, i: i, num: num, title: title, kwNorm: kwNorm,
+      titleNorm: norm(title),
+      hay: norm(title + ' ' + kw.join(' ') + ' ' + body),
+      hayCho: cho(title + ' ' + kw.join(' '))
+    };
+  }
+
+  var IDX = items.map(makeRec);
+
+  /* 점수: (A) 검색어가 제목·키워드에 포함되는 부분 입력  (B) 문장 속에 키워드가 들어있는 문장형 입력 */
+  function score(rec, qRaw){
+    var q = norm(qRaw);
+    if(!q) return 0;
+    var best = 0, hits = 0, maxW = 0, i, k, v, len;
+
+    if(rec.titleNorm){
+      if(rec.titleNorm === q) best = 130;
+      else if(rec.titleNorm.indexOf(q) === 0) best = 100;
+      else if(rec.titleNorm.indexOf(q) >= 0) best = 75;
+    }
+    for(i = 0; i < rec.kwNorm.length; i++){
+      k = rec.kwNorm[i];
+      if(k === q){ v = 120; }
+      else if(k.indexOf(q) === 0){ v = 95; }
+      else if(q.length >= 2 && k.indexOf(q) >= 0){ v = 70; }
+      else { v = 0; }
+      if(v > best) best = v;
+    }
+    if(best === 0 && q.length >= 2 && rec.hay.indexOf(q) >= 0) best = 65;
+    if(best === 0 && q.length >= 2){
+      var qCho = cho(q);
+      if(qCho.length >= 2 && rec.hayCho.indexOf(qCho) >= 0) best = 60;
+    }
+
+    for(i = 0; i < rec.kwNorm.length; i++){
+      k = rec.kwNorm[i];
+      len = k.length;
+      if(len < 2) continue;
+      if(q.indexOf(k) >= 0){
+        hits++;
+        v = 20 + len * 8;
+        if(v > maxW) maxW = v;
+      }
+    }
+    var bScore = 0;
+    if(hits > 0){
+      bScore = maxW + (hits - 1) * 10;
+      if(bScore > 150) bScore = 150;
+    }
+    return best > bScore ? best : bScore;
+  }
+
+  var autoOpenEl = null;
+
+  function clearAuto(){
+    if(autoOpenEl){
+      if(autoOpenEl.open) autoOpenEl.open = false;
+      autoOpenEl = null;
+    }
+  }
+
+  function syncClear(){ clearBtn.hidden = input.value.length === 0; }
+
+  function setStatus(html){
+    if(!html){
+      statusEl.innerHTML = '';
+      statusEl.hidden = true;
+      statusEl.classList.remove('is-empty');
+      return;
+    }
+    statusEl.innerHTML = html;
+    statusEl.hidden = false;
+  }
+
+  function showAll(){
+    clearAuto();
+    list.classList.remove('is-search');
+    for(var i = 0; i < items.length; i++){
+      items[i].hidden = false;
+      items[i].style.order = '';
+      items[i].classList.remove('acc-last');
+    }
+    list.hidden = false;
+    input.value = '';
+    syncClear();
+    setStatus('');
+  }
+
+  function reveal(el){
+    window.setTimeout(function(){
+      if(!el.open) return;
+      var head = el.querySelector('summary') || el;
+      var r = head.getBoundingClientRect();
+      var tb = document.querySelector('.topbar');
+      var bar = tb ? tb.offsetHeight : 0;
+      if(r.top < bar + 4 || r.top > window.innerHeight - 90){
+        window.scrollTo({ top: Math.max(0, window.scrollY + r.top - bar - 14), behavior: 'smooth' });
+      }
+    }, 80);
+  }
+
+  function apply(){
+    var raw = input.value;
+    syncClear();
+    if(!norm(raw)){ showAll(); return; }
+
+    var hits = [], i, s;
+    for(i = 0; i < IDX.length; i++){
+      s = score(IDX[i], raw);
+      if(s > 0) hits.push({ rec: IDX[i], s: s, i: i });
+    }
+    hits.sort(function(a, b){ return (b.s - a.s) || (a.i - b.i); });
+
+    var rankOf = {};
+    for(i = 0; i < hits.length; i++) rankOf[hits[i].rec.num] = i;
+
+    list.classList.add('is-search');
+    for(i = 0; i < items.length; i++){
+      var rec = IDX[i], rank = rankOf[rec.num];
+      items[i].classList.remove('acc-last');
+      if(rank === undefined){
+        items[i].hidden = true;
+        items[i].style.order = '';
+      } else {
+        items[i].hidden = false;
+        items[i].style.order = String(rank);
+      }
+    }
+    list.hidden = hits.length === 0;
+    if(hits.length) hits[hits.length - 1].rec.el.classList.add('acc-last');
+
+    var opened = null;
+    if(hits.length === 1){
+      opened = hits[0].rec;
+    } else if(hits.length > 1){
+      var top = hits[0].s, second = hits[1].s;
+      if(top >= 45 && (top >= second * 1.45 || top - second >= 18)) opened = hits[0].rec;
+    }
+
+    if(autoOpenEl && (!opened || autoOpenEl !== opened.el)){
+      if(autoOpenEl.open) autoOpenEl.open = false;
+      autoOpenEl = null;
+    }
+    if(opened){
+      autoOpenEl = opened.el;
+      if(!opened.el.open) opened.el.open = true;
+      reveal(opened.el);
+    }
+
+    if(hits.length === 0){
+      setStatus(ICON_WARN + '<span>' + EMPTY_MSG + '</span><button type="button" class="acc-search-reset">전체 보기</button>');
+      statusEl.classList.add('is-empty');
+    } else {
+      statusEl.classList.remove('is-empty');
+      var msg;
+      if(opened){
+        msg = '<b>' + esc(opened.num) + ' ' + esc(opened.title) + '</b> 항목을 펼쳤습니다';
+        if(hits.length > 1) msg = '<b class="hit">' + hits.length + '</b>개 중 가장 관련 있는 ' + msg;
+      } else {
+        msg = '<b class="hit">' + hits.length + '</b>개 항목이 일치합니다';
+      }
+      setStatus(ICON_FIND + '<span>' + msg + '</span>');
+    }
+  }
+
+  var timer = null;
+  function schedule(){
+    if(timer) clearTimeout(timer);
+    timer = setTimeout(apply, 100);
+  }
+
+  input.addEventListener('input', schedule);
+  input.addEventListener('search', schedule);
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' || e.key === 'Esc'){ input.value = ''; apply(); }
+  });
+  clearBtn.addEventListener('click', function(){ input.value = ''; apply(); });
+  statusEl.addEventListener('click', function(e){
+    var t = e.target;
+    while(t && t !== statusEl){
+      if(t.classList && t.classList.contains('acc-search-reset')){ showAll(); return; }
+      t = t.parentNode;
+    }
+  });
+
+  function fitPlaceholder(){
+    var narrow = false;
+    try { narrow = window.matchMedia('(max-width: 460px)').matches; } catch(err){ narrow = false; }
+    input.placeholder = narrow ? PH_NARROW : PH_FULL;
+  }
+  fitPlaceholder();
+  window.addEventListener('resize', fitPlaceholder);
+})();
+</script>
+
 </body>
 </html>
