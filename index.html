@@ -1532,10 +1532,8 @@
       if(v > best) best = v;
     }
     if(best === 0 && q.length >= 2 && rec.hay.indexOf(q) >= 0) best = 65;
-    if(best === 0 && q.length >= 2){
-      var qCho = cho(q);
-      if(qCho.length >= 2 && rec.hayCho.indexOf(qCho) >= 0) best = 60;
-    }
+    /* 초성 검색은 입력이 초성만일 때만 (예: ㄷㅇㄹ → 도어락) — 일반 단어의 초성 충돌 방지 */
+    if(best === 0 && q.length >= 2 && /^[\u3131-\u314E]+$/.test(q) && rec.hayCho.indexOf(q) >= 0) best = 65;
 
     for(i = 0; i < rec.kwNorm.length; i++){
       k = rec.kwNorm[i];
