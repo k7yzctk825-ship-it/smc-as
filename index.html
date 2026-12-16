@@ -838,7 +838,7 @@
     <div class="acc-search" id="accSearch" role="search" aria-label="증상 검색">
       <div class="acc-search-field">
         <span class="acc-search-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
-        <input type="search" id="accSearchInput" class="acc-search-input" placeholder="증상이나 키워드를 입력하세요 (예: 도어락, 에어컨 에러, 누수, 인터넷)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="증상이나 키워드 검색" aria-controls="accQuick accList" />
+        <input type="search" id="accSearchInput" class="acc-search-input" placeholder="증상·내용 검색 (예: 누수, 도어락, AS접수)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="증상이나 키워드 검색" aria-controls="accQuick accList" />
         <button type="button" class="acc-search-clear" id="accSearchClear" aria-label="검색어 지우기" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <p class="acc-search-status" id="accSearchStatus" role="status" aria-live="polite" hidden></p>
@@ -1480,8 +1480,8 @@
   var statusEl = document.getElementById('accSearchStatus');
   if(!items.length || !input || !clearBtn || !statusEl) return;
 
-  var PH_FULL = '증상이나 궁금한 점을 길게 쓰셔도 됩니다 (예: 천장에서 물이 떨어져요)';
-  var PH_NARROW = '편하게 길게 쓰세요 (예: 물이 새요)';
+  var PH_FULL = '증상·내용 검색 (예: 누수, 도어락, AS접수)';
+  var PH_NARROW = '증상·내용 검색 (예: 누수, 도어락, AS접수)';
   var EMPTY_MSG = '일치하는 증상이 없습니다. 아래 전체 목록이나 AS 접수를 확인해 주세요.';
   var ICON_WARN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.2v.1"/></svg>';
   var ICON_FIND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
